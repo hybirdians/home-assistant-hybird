@@ -5,12 +5,22 @@
 Import one, and Home Assistant asks for the rest. Each comes with a notification that you can
 replace with any action.
 
-| | |
-| --- | --- |
-| **Breaker tripped** — tells which breaker turned off, and why | [![Import](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fhybirdians%2Fhome-assistant-hybird%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fhybird%2Fbreaker_tripped.yaml) |
-| **Breaker near its limit** — acts when a breaker carries too much for a while, and again once there is room after that | [![Import](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fhybirdians%2Fhome-assistant-hybird%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fhybird%2Fbreaker_overload.yaml) |
-| **Appliance finished** — acts when a washing machine or the like has run and stopped | [![Import](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fhybirdians%2Fhome-assistant-hybird%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fhybird%2Fappliance_finished.yaml) |
-| **Alarm** — acts on the alarms you set up in Hybird | [![Import](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fhybirdians%2Fhome-assistant-hybird%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fhybird%2Falarm.yaml) |
+- **Breaker tripped** — tells which breaker turned off, and why.
+
+  [![Import](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fhybirdians%2Fhome-assistant-hybird%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fhybird%2Fbreaker_tripped.yaml)
+
+- **Breaker near its limit** — acts when a breaker carries too much for a while, and again once
+  there is room after that.
+
+  [![Import](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fhybirdians%2Fhome-assistant-hybird%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fhybird%2Fbreaker_overload.yaml)
+
+- **Appliance finished** — acts when a washing machine or the like has run and stopped.
+
+  [![Import](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fhybirdians%2Fhome-assistant-hybird%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fhybird%2Fappliance_finished.yaml)
+
+- **Alarm** — acts on the alarms you set up in Hybird.
+
+  [![Import](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fhybirdians%2Fhome-assistant-hybird%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fhybird%2Falarm.yaml)
 
 ### Let the car wait for the oven
 
