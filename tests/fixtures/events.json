@@ -1,0 +1,92 @@
+{
+  "data": [
+    {
+      "id": "5001",
+      "attributes": {
+        "event_type": "breaker_flipped_on",
+        "created_at": "2026-03-19T10:25:00.112233Z",
+        "panel_id": 50,
+        "reason": null
+      },
+      "relationships": {
+        "subject": {
+          "data": {
+            "id": "101",
+            "type": "breaker"
+          }
+        }
+      }
+    },
+    {
+      "id": "5002",
+      "attributes": {
+        "event_type": "breaker_flipped_off",
+        "created_at": "2026-03-19T10:20:00.223344Z",
+        "panel_id": 50,
+        "reason": "overcurrent"
+      },
+      "relationships": {
+        "subject": {
+          "data": {
+            "id": "102",
+            "type": "breaker"
+          }
+        }
+      }
+    },
+    {
+      "id": "5003",
+      "attributes": {
+        "event_type": "alarm_triggered",
+        "created_at": "2026-03-19T10:15:00.334455Z",
+        "panel_id": 50,
+        "messages": [
+          "breaker 101 current above 16A"
+        ]
+      },
+      "relationships": {
+        "subject": {
+          "data": {
+            "id": "700",
+            "type": "alarm"
+          }
+        }
+      }
+    },
+    {
+      "id": "5004",
+      "attributes": {
+        "event_type": "breaker_state_changed",
+        "created_at": "2026-03-19T10:10:00.445566Z",
+        "panel_id": 60
+      },
+      "relationships": {
+        "subject": {
+          "data": {
+            "id": "201",
+            "type": "breaker"
+          }
+        }
+      }
+    },
+    {
+      "id": "5005",
+      "attributes": {
+        "event_type": "login",
+        "created_at": "2026-03-19T09:00:00.556677Z",
+        "panel_id": null
+      },
+      "relationships": {
+        "subject": {
+          "data": {
+            "id": "8",
+            "type": "user"
+          }
+        }
+      }
+    }
+  ],
+  "links": {
+    "next": null
+  }
+}

@@ -1,0 +1,27 @@
+name: Something does not work
+description: A problem with the integration
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happens, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Versions
+      description: Of Home Assistant and of the integration
+      placeholder: Home Assistant 2026.12.2, Hybird Energy 0.1.0
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Diagnostics
+      description: >
+        Settings → Devices & services → Hybird Energy → menu → Download diagnostics. The file
+        holds no names, addresses or tokens. Drag it here.
+  - type: textarea
+    attributes:
+      label: Log
+      description: Lines that mention hybird, from Settings → System → Logs
+      render: text

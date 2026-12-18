@@ -1,0 +1,34 @@
+{
+  "data": [
+    {
+      "id": "12",
+      "attributes": {
+        "name": "HB-1P-16",
+        "current_rating": 16
+      }
+    },
+    {
+      "id": "13",
+      "attributes": {
+        "name": "HB-3P-20",
+        "current_rating": 20
+      }
+    },
+    {
+      "id": "23",
+      "attributes": {
+        "name": "HR-4P-40",
+        "current_rating": 40
+      }
+    },
+    {
+      "id": "26",
+      "attributes": {
+        "name": "HM-3P"
+      }
+    }
+  ],
+  "links": {
+    "next": null
+  }
+}

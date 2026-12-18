@@ -1,0 +1,86 @@
+blueprint:
+  name: "Hybird: appliance finished"
+  description: >
+    Acts when an appliance on its own breaker has run and stopped, such as a washing
+    machine. The actions can use `{{ appliance }}`.
+  domain: automation
+  source_url: https://github.com/hybirdians/home-assistant-hybird/blob/main/blueprints/automation/hybird/appliance_finished.yaml
+  homeassistant:
+    min_version: 2026.11.0
+  input:
+    power:
+      name: Power
+      description: The Power sensor of the appliance's breaker.
+      selector:
+        entity:
+          filter:
+            integration: hybird
+            domain: sensor
+            device_class: power
+    running:
+      name: Running above
+      default: 50
+      selector:
+        number:
+          min: 1
+          max: 5000
+          unit_of_measurement: W
+    running_for:
+      name: For at least
+      default: 2
+      selector:
+        number:
+          min: 0
+          max: 60
+          unit_of_measurement: min
+    idle:
+      name: Finished below
+      description: Above what the breaker draws when the appliance is idle.
+      default: 10
+      selector:
+        number:
+          min: 0
+          max: 5000
+          unit_of_measurement: W
+    idle_for:
+      name: For at least
+      description: Longer than the pauses in a program.
+      default: 5
+      selector:
+        number:
+          min: 0
+          max: 60
+          unit_of_measurement: min
+    actions:
+      name: Actions
+      default:
+        - action: persistent_notification.create
+          data:
+            title: Finished
+            message: "{{ appliance }} has finished."
+      selector:
+        action:
+
+mode: single
+max_exceeded: silent
+
+triggers:
+  - trigger: numeric_state
+    entity_id: !input power
+    above: !input running
+    for:
+      minutes: !input running_for
+
+variables:
+  appliance: >-
+    {{ device_attr(trigger.entity_id, 'name_by_user')
+       or device_attr(trigger.entity_id, 'name') }}
+
+actions:
+  - wait_for_trigger:
+      - trigger: numeric_state
+        entity_id: !input power
+        below: !input idle
+        for:
+          minutes: !input idle_for
+  - sequence: !input actions

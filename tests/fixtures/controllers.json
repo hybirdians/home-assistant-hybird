@@ -1,0 +1,23 @@
+{
+  "data": [
+    {
+      "id": "10",
+      "attributes": {
+        "name": "Controller a1b2c3d",
+        "uuid": "a1b2c3d4",
+        "last_seen_at": "2026-03-19T10:30:15.987654Z"
+      }
+    },
+    {
+      "id": "20",
+      "attributes": {
+        "name": "Controller e5f6g7h",
+        "uuid": "e5f6g7h8",
+        "last_seen_at": "2026-03-19T10:28:44.123456Z"
+      }
+    }
+  ],
+  "links": {
+    "next": null
+  }
+}

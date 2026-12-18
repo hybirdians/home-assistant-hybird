@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.env*
+.DS_Store
+.claude/
+
+# Written by `mise run qa`
+/qa/output/

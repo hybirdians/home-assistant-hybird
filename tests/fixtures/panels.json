@@ -1,0 +1,89 @@
+{
+  "data": [
+    {
+      "id": "50",
+      "attributes": {
+        "name": " Workshop "
+      },
+      "relationships": {
+        "account": {
+          "data": {
+            "id": "1"
+          }
+        },
+        "site": {
+          "data": {
+            "id": "5"
+          }
+        },
+        "controller": {
+          "data": {
+            "id": "10"
+          }
+        },
+        "current_health_report": {
+          "meta": {
+            "status": "healthy",
+            "score": 1000
+          }
+        }
+      }
+    },
+    {
+      "id": "60",
+      "attributes": {
+        "name": "Greenfield Workshop - Office"
+      },
+      "relationships": {
+        "account": {
+          "data": {
+            "id": "1"
+          }
+        },
+        "site": {
+          "data": {
+            "id": "5"
+          }
+        },
+        "controller": {
+          "data": {
+            "id": "20"
+          }
+        },
+        "current_health_report": {
+          "meta": {
+            "status": "healthy",
+            "score": 1000
+          }
+        }
+      }
+    },
+    {
+      "id": "70",
+      "attributes": {
+        "name": "Spare"
+      },
+      "relationships": {
+        "account": {
+          "data": {
+            "id": "1"
+          }
+        },
+        "site": {
+          "data": {
+            "id": "5"
+          }
+        },
+        "controller": {
+          "data": null
+        },
+        "current_health_report": {
+          "meta": null
+        }
+      }
+    }
+  ],
+  "links": {
+    "next": null
+  }
+}

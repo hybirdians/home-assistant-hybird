@@ -1,0 +1,3 @@
+# openapi-python-client settings for `mise run gen-client`. Its post hooks are off so that
+# generating leaves nothing but the client behind.
+post_hooks: []

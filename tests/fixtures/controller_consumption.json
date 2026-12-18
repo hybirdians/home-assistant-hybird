@@ -1,0 +1,29 @@
+[
+  {
+    "breaker_id": 101,
+    "measured_15m": "2026-03-19T10:15:00Z",
+    "consumption_kwh": 0.92,
+    "avg_total_active_power_w": 368.0,
+    "max_leakage_ma": 4,
+    "flip_on_count": 2,
+    "flip_off_count": 1
+  },
+  {
+    "breaker_id": 101,
+    "measured_15m": "2026-03-19T10:00:00Z",
+    "consumption_kwh": 0.88,
+    "avg_total_active_power_w": 352.0,
+    "max_leakage_ma": 2,
+    "flip_on_count": 1,
+    "flip_off_count": 0
+  },
+  {
+    "breaker_id": 102,
+    "measured_15m": "2026-03-19T10:15:00Z",
+    "consumption_kwh": 5.38,
+    "avg_total_active_power_w": 2152.0,
+    "max_leakage_ma": 5,
+    "flip_on_count": 0,
+    "flip_off_count": 0
+  }
+]

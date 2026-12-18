@@ -1,0 +1,14 @@
+[
+  {
+    "meter_id": 301,
+    "measured_15m": "2026-03-19T10:15:00Z",
+    "consumption_kwh": 12.53,
+    "max_phase_a_current_a": 8.15
+  },
+  {
+    "meter_id": 301,
+    "measured_15m": "2026-03-19T10:00:00Z",
+    "consumption_kwh": 11.87,
+    "max_phase_a_current_a": 7.89
+  }
+]

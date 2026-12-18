@@ -1,0 +1,42 @@
+{
+  "data": [
+    {
+      "id": "900",
+      "attributes": {
+        "name": "Outside ",
+        "virtual_meter": true
+      },
+      "relationships": {
+        "breakers": {
+          "data": [
+            {
+              "id": "101"
+            },
+            {
+              "id": "102"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "901",
+      "attributes": {
+        "name": "Sockets",
+        "virtual_meter": false
+      },
+      "relationships": {
+        "breakers": {
+          "data": [
+            {
+              "id": "102"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "links": {
+    "next": null
+  }
+}

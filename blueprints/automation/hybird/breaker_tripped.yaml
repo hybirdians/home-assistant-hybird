@@ -1,0 +1,87 @@
+blueprint:
+  name: "Hybird: breaker tripped"
+  description: >
+    Acts when a breaker turns off for a reason you choose, such as overcurrent or
+    leakage current. The actions can use `{{ breaker }}`, `{{ reason }}` and
+    `{{ message }}`.
+  domain: automation
+  source_url: https://github.com/hybirdians/home-assistant-hybird/blob/main/blueprints/automation/hybird/breaker_tripped.yaml
+  homeassistant:
+    min_version: 2026.11.0
+  input:
+    breakers:
+      name: Breakers
+      description: The Events entity of each breaker to watch.
+      selector:
+        entity:
+          multiple: true
+          filter:
+            integration: hybird
+            domain: event
+    reasons:
+      name: Reasons
+      description: Not every breaker can tell why it turned off.
+      default:
+        - overcurrent
+        - leakage_current
+        - overvoltage_or_undervoltage
+        - manual_opening_or_short_circuit
+      selector:
+        select:
+          multiple: true
+          options:
+            - label: Tripped on overcurrent
+              value: overcurrent
+            - label: Tripped on leakage current
+              value: leakage_current
+            - label: Tripped on over- or under-voltage
+              value: overvoltage_or_undervoltage
+            - label: Opened manually or by a short circuit
+              value: manual_opening_or_short_circuit
+            - label: Turned off remotely
+              value: remote_command_opening
+            - label: No reason reported
+              value: missing
+    actions:
+      name: Actions
+      default:
+        - action: persistent_notification.create
+          data:
+            title: Breaker tripped
+            message: "{{ message }}"
+      selector:
+        action:
+
+mode: queued
+
+triggers:
+  - trigger: state
+    entity_id: !input breakers
+    not_from: unavailable
+    not_to:
+      - unavailable
+      - unknown
+
+variables:
+  reasons: !input reasons
+  reason_key: "{{ trigger.to_state.attributes.get('reason') or 'missing' }}"
+  breaker: >-
+    {{ device_attr(trigger.entity_id, 'name_by_user')
+       or device_attr(trigger.entity_id, 'name') }}
+  reason: >-
+    {{ {
+      'overcurrent': 'tripped on overcurrent',
+      'leakage_current': 'tripped on leakage current',
+      'overvoltage_or_undervoltage': 'tripped on over- or under-voltage',
+      'manual_opening_or_short_circuit': 'opened manually or by a short circuit',
+      'remote_command_opening': 'turned off remotely',
+    }.get(reason_key, 'turned off, no reason reported') }}
+  message: "{{ breaker }}: {{ reason }}."
+
+conditions:
+  - condition: template
+    value_template: >-
+      {{ trigger.to_state.attributes.event_type == 'breaker_flipped_off'
+         and reason_key in reasons }}
+
+actions: !input actions

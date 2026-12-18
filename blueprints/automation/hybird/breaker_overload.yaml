@@ -1,0 +1,102 @@
+blueprint:
+  name: "Hybird: breaker near its limit"
+  description: >
+    Acts when a breaker has carried more than a share of its rated current for a while,
+    for example by pausing a car charger, and again once there is room after that.
+    Readings arrive every 30 seconds, so this is for comfort, not protection: the
+    breaker itself does that. The actions can use `{{ breaker }}` and `{{ load }}`.
+  domain: automation
+  source_url: https://github.com/hybirdians/home-assistant-hybird/blob/main/blueprints/automation/hybird/breaker_overload.yaml
+  homeassistant:
+    min_version: 2026.11.0
+  input:
+    load:
+      name: Load
+      description: The Load sensor of a breaker, or Highest breaker load of a panel.
+      selector:
+        entity:
+          filter:
+            integration: hybird
+            domain: sensor
+    high:
+      name: Too high above
+      default: 90
+      selector:
+        number:
+          min: 10
+          max: 150
+          unit_of_measurement: "%"
+    high_for:
+      name: For at least
+      default: 2
+      selector:
+        number:
+          min: 0
+          max: 60
+          unit_of_measurement: min
+    low:
+      name: Room again below
+      description: Leave a gap to the limit above, or the two will take turns.
+      default: 60
+      selector:
+        number:
+          min: 0
+          max: 150
+          unit_of_measurement: "%"
+    low_for:
+      name: For at least
+      default: 10
+      selector:
+        number:
+          min: 0
+          max: 240
+          unit_of_measurement: min
+    high_actions:
+      name: When too high
+      default:
+        - action: persistent_notification.create
+          data:
+            title: Breaker near its limit
+            message: "{{ breaker }} is at {{ load }} % of its rated current."
+      selector:
+        action:
+    low_actions:
+      name: When there is room again
+      default: []
+      selector:
+        action:
+
+mode: single
+max_exceeded: silent
+
+triggers:
+  - trigger: numeric_state
+    entity_id: !input load
+    above: !input high
+    for:
+      minutes: !input high_for
+
+variables:
+  low: !input low
+  breaker: >-
+    {{ trigger.to_state.attributes.get('breaker')
+       or device_attr(trigger.entity_id, 'name_by_user')
+       or device_attr(trigger.entity_id, 'name') }}
+  load: "{{ trigger.to_state.state | float(0) | round }}"
+
+actions:
+  - sequence: !input high_actions
+  - repeat:
+      sequence:
+        - wait_template: "{{ states(trigger.entity_id) | float(low) < low }}"
+        - wait_template: "{{ states(trigger.entity_id) | float(low) >= low }}"
+          timeout:
+            minutes: !input low_for
+      until: "{{ not wait.completed }}"
+  - variables:
+      breaker: >-
+        {{ state_attr(trigger.entity_id, 'breaker')
+           or device_attr(trigger.entity_id, 'name_by_user')
+           or device_attr(trigger.entity_id, 'name') }}
+      load: "{{ states(trigger.entity_id) | float(0) | round }}"
+  - sequence: !input low_actions

@@ -1,0 +1,36 @@
+{
+  "data": [
+    {
+      "id": "301",
+      "attributes": {
+        "name": "Main Distribution Meter"
+      },
+      "relationships": {
+        "controller": {
+          "data": {
+            "id": "10"
+          }
+        },
+        "device_model": {
+          "data": {
+            "id": "26"
+          }
+        }
+      }
+    }
+  ],
+  "links": {
+    "next": null
+  },
+  "included": [
+    {
+      "attributes": {
+        "device_id": 301,
+        "sys_active_power_w": 5011.6,
+        "sys_power_factor": 982,
+        "frequency_hz": 50.01,
+        "positive_active_consumption_kwh": 12514.57
+      }
+    }
+  ]
+}

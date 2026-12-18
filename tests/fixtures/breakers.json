@@ -1,0 +1,111 @@
+{
+  "data": [
+    {
+      "id": "101",
+      "attributes": {
+        "name": "Workshop Lights"
+      },
+      "relationships": {
+        "controller": {
+          "data": {
+            "id": "10"
+          }
+        },
+        "device_model": {
+          "data": {
+            "id": "13"
+          }
+        }
+      }
+    },
+    {
+      "id": "102",
+      "attributes": {
+        "name": "CNC Machine"
+      },
+      "relationships": {
+        "controller": {
+          "data": {
+            "id": "10"
+          }
+        },
+        "device_model": {
+          "data": {
+            "id": "12"
+          }
+        }
+      }
+    },
+    {
+      "id": "201",
+      "attributes": {
+        "name": "Office HVAC"
+      },
+      "relationships": {
+        "controller": {
+          "data": {
+            "id": "20"
+          }
+        },
+        "device_model": {
+          "data": {
+            "id": "13"
+          }
+        }
+      }
+    }
+  ],
+  "links": {
+    "next": null
+  },
+  "included": [
+    {
+      "attributes": {
+        "device_id": 101,
+        "state": "on",
+        "temperature_c": 34,
+        "leakage_ma": 3,
+        "total_active_power_w": 364,
+        "positive_active_consumption_kwh": 1234.567,
+        "phase_a_voltage_v": 231.4,
+        "phase_b_voltage_v": 230.8,
+        "phase_c_voltage_v": 232.1,
+        "phase_a_current_a": 0.63,
+        "phase_b_current_a": 0.52,
+        "phase_c_current_a": 0.43
+      }
+    },
+    {
+      "attributes": {
+        "device_id": 102,
+        "state": "on",
+        "temperature_c": 49,
+        "leakage_ma": 4,
+        "total_active_power_w": 2150,
+        "positive_active_consumption_kwh": 8765.432,
+        "phase_a_voltage_v": 230.2,
+        "phase_b_voltage_v": null,
+        "phase_c_voltage_v": null,
+        "phase_a_current_a": 9.35,
+        "phase_b_current_a": null,
+        "phase_c_current_a": null
+      }
+    },
+    {
+      "attributes": {
+        "device_id": 201,
+        "state": "on",
+        "temperature_c": 30,
+        "leakage_ma": 1,
+        "total_active_power_w": 1292,
+        "positive_active_consumption_kwh": 3456.789,
+        "phase_a_voltage_v": 229.7,
+        "phase_b_voltage_v": 230.5,
+        "phase_c_voltage_v": 231.2,
+        "phase_a_current_a": 1.96,
+        "phase_b_current_a": 1.87,
+        "phase_c_current_a": 1.79
+      }
+    }
+  ]
+}

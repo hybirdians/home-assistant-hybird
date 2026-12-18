@@ -1,0 +1,4 @@
+# Generated / vendored artifacts — collapse in diffs and exclude from language stats.
+custom_components/hybird/_generated/** linguist-generated=true
+api/openapi.yaml linguist-generated=true
+uv.lock linguist-generated=true

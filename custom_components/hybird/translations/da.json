@@ -1,0 +1,202 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Forbind til Hybird Energy",
+        "description": "Angiv den adresse, du bruger til Hybird, og et API-token. Du opretter et token i Hybird: Find dig selv under Brugere, åbn Tokens, og vælg Opret API-token.",
+        "data": {
+          "host": "Hybird-adresse",
+          "api_token": "API-token"
+        },
+        "data_description": {
+          "host": "For eksempel dit-firma.hybird.energy, uden https://.",
+          "api_token": "Det vises kun én gang, når du opretter det."
+        }
+      },
+      "panels": {
+        "title": "Vælg tavler",
+        "description": "Vælg de tavler, du vil tilføje. Hver tavle får sin egen sektion med sine enheder.",
+        "data": {
+          "panels": "Tavler"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Log ind på Hybird Energy igen",
+        "description": "Opdater det API-token, der bruges til {host}.",
+        "data": {
+          "api_token": "API-token"
+        }
+      },
+      "reconfigure": {
+        "title": "Skift API-token",
+        "description": "Opdater det API-token, der bruges til {host}.",
+        "data": {
+          "api_token": "API-token"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Kunne ikke oprette forbindelse",
+      "invalid_auth": "Ugyldigt login",
+      "unknown": "Uventet fejl",
+      "no_panels_selected": "Vælg mindst én tavle"
+    },
+    "abort": {
+      "already_configured": "Denne adresse er allerede sat op"
+    }
+  },
+  "config_subentries": {
+    "panel": {
+      "entry_type": "Tavle",
+      "initiate_flow": {
+        "user": "Tilføj tavle"
+      },
+      "step": {
+        "user": {
+          "title": "Tilføj tavle",
+          "description": "Vælg en tavle, du vil tilføje.",
+          "data": {
+            "panel_id": "Tavle"
+          }
+        }
+      },
+      "abort": {
+        "already_configured": "Denne tavle er allerede tilføjet",
+        "all_panels_configured": "Alle tavler er allerede tilføjet",
+        "entry_not_loaded": "Integrationen skal være indlæst, før du kan tilføje en tavle"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "power": {
+        "name": "Effekt"
+      },
+      "energy": {
+        "name": "Energi"
+      },
+      "current": {
+        "name": "Strøm"
+      },
+      "voltage": {
+        "name": "Spænding"
+      },
+      "temperature": {
+        "name": "Temperatur"
+      },
+      "leakage": {
+        "name": "Lækstrøm"
+      },
+      "frequency": {
+        "name": "Frekvens"
+      },
+      "power_factor": {
+        "name": "Effektfaktor"
+      },
+      "interval_energy": {
+        "name": "Energi i interval"
+      },
+      "interval_avg_power": {
+        "name": "Gennemsnitseffekt i interval"
+      },
+      "flip_count": {
+        "name": "Antal skift"
+      },
+      "max_leakage": {
+        "name": "Højeste lækstrøm"
+      },
+      "max_current": {
+        "name": "Højeste strøm"
+      },
+      "total_power": {
+        "name": "Samlet effekt, afbrydere"
+      },
+      "total_energy": {
+        "name": "Samlet energi, afbrydere"
+      },
+      "health": {
+        "name": "Tilstand",
+        "state": {
+          "healthy": "Sund",
+          "fair": "Rimelig",
+          "poor": "Dårlig",
+          "critical": "Kritisk",
+          "offline": "Offline"
+        }
+      },
+      "health_score": {
+        "name": "Tilstandsscore"
+      },
+      "recent_events": {
+        "name": "Seneste hændelser"
+      },
+      "load": {
+        "name": "Belastning"
+      },
+      "standby_power": {
+        "name": "Standbyforbrug"
+      },
+      "highest_load": {
+        "name": "Højest belastede afbryder",
+        "state_attributes": {
+          "breaker": {
+            "name": "Afbryder"
+          }
+        }
+      }
+    },
+    "binary_sensor": {
+      "state": {
+        "name": "Status"
+      },
+      "alarm": {
+        "name": "Alarm",
+        "state_attributes": {
+          "alarms": {
+            "name": "Alarmer"
+          }
+        }
+      }
+    },
+    "event": {
+      "events": {
+        "name": "Hændelser",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "breaker_flipped_on": "Tændt",
+              "breaker_flipped_off": "Slukket",
+              "threshold_violation": "Grænse overskredet",
+              "threshold_compliance": "Tilbage inden for grænserne",
+              "controller_online": "Controller online",
+              "controller_offline": "Controller offline",
+              "alarm_triggered": "Alarm udløst",
+              "alarm_cleared": "Alarm ophørt"
+            }
+          },
+          "reason": {
+            "name": "Årsag",
+            "state": {
+              "manual_opening_or_short_circuit": "Afbrudt manuelt eller af en kortslutning",
+              "overvoltage_or_undervoltage": "Udløst af over- eller underspænding",
+              "overcurrent": "Udløst af overstrøm",
+              "leakage_current": "Udløst af fejlstrøm",
+              "remote_command_opening": "Slukket via fjernbetjening",
+              "remote_command_closing": "Tændt via fjernbetjening",
+              "manual_closing": "Tændt manuelt",
+              "automatic_recloser": "Genindkoblet automatisk",
+              "unspecified": "Årsag ikke angivet",
+              "missing": "Ingen årsag rapporteret"
+            }
+          },
+          "message": {
+            "name": "Besked"
+          },
+          "created_at": {
+            "name": "Tidspunkt"
+          }
+        }
+      }
+    }
+  }
+}

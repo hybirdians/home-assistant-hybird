@@ -1,0 +1,1109 @@
+openapi: 3.0.4
+info:
+  title: Hybird customer API
+  version: '1'
+servers:
+- url: /api/v1
+security:
+- bearerAuth: []
+paths:
+  /principal.json:
+    get:
+      operationId: getPrincipal
+      tags:
+      - principal
+      parameters: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Principal'
+  /account.json:
+    get:
+      operationId: getAccount
+      tags:
+      - account
+      parameters: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountItem'
+  /sites.json:
+    get:
+      operationId: listSites
+      tags:
+      - sites
+      parameters:
+      - name: page[size]
+        in: query
+        schema:
+          type: integer
+      - name: page[number]
+        in: query
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SiteList'
+  /panels.json:
+    get:
+      operationId: listPanels
+      tags:
+      - panels
+      parameters:
+      - name: page[size]
+        in: query
+        schema:
+          type: integer
+      - name: page[number]
+        in: query
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PanelList'
+  /panels/{id}/events.json:
+    get:
+      operationId: listPanelEvents
+      tags:
+      - panels
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: page[size]
+        in: query
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventList'
+  /controllers.json:
+    get:
+      operationId: listControllers
+      tags:
+      - controllers
+      parameters:
+      - name: page[size]
+        in: query
+        schema:
+          type: integer
+      - name: page[number]
+        in: query
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ControllerList'
+  /breakers.json:
+    get:
+      operationId: listBreakers
+      tags:
+      - breakers
+      parameters:
+      - name: page[size]
+        in: query
+        schema:
+          type: integer
+      - name: page[number]
+        in: query
+        schema:
+          type: integer
+      - name: include
+        in: query
+        schema:
+          type: array
+          items:
+            type: string
+            enum:
+            - latest_measurement
+        style: form
+        explode: false
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BreakerList'
+  /meters.json:
+    get:
+      operationId: listMeters
+      tags:
+      - meters
+      parameters:
+      - name: page[size]
+        in: query
+        schema:
+          type: integer
+      - name: page[number]
+        in: query
+        schema:
+          type: integer
+      - name: include
+        in: query
+        schema:
+          type: array
+          items:
+            type: string
+            enum:
+            - latest_measurement
+        style: form
+        explode: false
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MeterList'
+  /rcds.json:
+    get:
+      operationId: listRcds
+      tags:
+      - rcds
+      parameters:
+      - name: page[size]
+        in: query
+        schema:
+          type: integer
+      - name: page[number]
+        in: query
+        schema:
+          type: integer
+      - name: include
+        in: query
+        schema:
+          type: array
+          items:
+            type: string
+            enum:
+            - latest_measurement
+        style: form
+        explode: false
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RcdList'
+  /device_models.json:
+    get:
+      operationId: listDeviceModels
+      tags:
+      - device_models
+      parameters:
+      - name: page[size]
+        in: query
+        schema:
+          type: integer
+      - name: page[number]
+        in: query
+        schema:
+          type: integer
+      - name: filter[device_type][]
+        in: query
+        schema:
+          type: array
+          items:
+            type: string
+            enum:
+            - rcbo
+            - mcb
+            - rcd
+            - em
+        style: form
+        explode: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeviceModelList'
+  /breaker_sets.json:
+    get:
+      operationId: listBreakerSets
+      tags:
+      - breaker_sets
+      parameters:
+      - name: page[size]
+        in: query
+        schema:
+          type: integer
+      - name: page[number]
+        in: query
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BreakerSetList'
+  /events.json:
+    get:
+      operationId: listEvents
+      tags:
+      - events
+      parameters:
+      - name: page[size]
+        in: query
+        schema:
+          type: integer
+      - name: page[number]
+        in: query
+        schema:
+          type: integer
+      - name: filter[account_id]
+        in: query
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventList'
+  /alarms.json:
+    get:
+      operationId: listAlarms
+      tags:
+      - alarms
+      parameters:
+      - name: page[size]
+        in: query
+        schema:
+          type: integer
+      - name: page[number]
+        in: query
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AlarmList'
+  /alarms/{id}/condition_matches.json:
+    get:
+      operationId: listAlarmConditionMatches
+      tags:
+      - alarms
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AlarmConditionMatchList'
+  /controllers/{id}/consumption.json:
+    get:
+      operationId: getControllerConsumption
+      tags:
+      - controllers
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: resolution
+        in: query
+        schema:
+          type: string
+          enum:
+          - 15m
+      - name: date
+        in: query
+        schema:
+          type: string
+          format: date
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Consumption15m'
+  /meters/{id}/consumption.json:
+    get:
+      operationId: getMeterConsumption
+      tags:
+      - meters
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: resolution
+        in: query
+        schema:
+          type: string
+          enum:
+          - 15m
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MeterConsumption15m'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    Account:
+      type: object
+      properties:
+        id:
+          type: string
+      required:
+      - id
+    AccountItem:
+      type: object
+      required:
+      - data
+      properties:
+        data:
+          $ref: '#/components/schemas/Account'
+    Alarm:
+      type: object
+      properties:
+        id:
+          type: string
+        attributes:
+          type: object
+          properties:
+            name:
+              type: string
+          required:
+          - name
+        meta:
+          type: object
+          properties:
+            triggered:
+              type: boolean
+          required:
+          - triggered
+      required:
+      - id
+      - attributes
+      - meta
+    AlarmConditionMatch:
+      type: object
+      properties:
+        attributes:
+          type: object
+          properties:
+            subject_type:
+              type: string
+            subject_id:
+              type: integer
+              format: int64
+            triggered_at:
+              type: string
+              format: date-time
+          required:
+          - subject_type
+          - subject_id
+          - triggered_at
+      required:
+      - attributes
+    AlarmConditionMatchList:
+      type: object
+      required:
+      - data
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/AlarmConditionMatch'
+        links:
+          $ref: '#/components/schemas/ListLinks'
+    AlarmList:
+      type: object
+      required:
+      - data
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Alarm'
+        links:
+          $ref: '#/components/schemas/ListLinks'
+    Breaker:
+      type: object
+      properties:
+        id:
+          type: string
+        attributes:
+          type: object
+          properties:
+            name:
+              type: string
+          required:
+          - name
+        relationships:
+          type: object
+          properties:
+            controller:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                  required:
+                  - id
+              required:
+              - data
+            device_model:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                  required:
+                  - id
+              required:
+              - data
+          required:
+          - controller
+          - device_model
+      required:
+      - id
+      - attributes
+      - relationships
+    BreakerList:
+      type: object
+      required:
+      - data
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Breaker'
+        links:
+          $ref: '#/components/schemas/ListLinks'
+        included:
+          type: array
+          items:
+            $ref: '#/components/schemas/BreakerMeasurement'
+    BreakerMeasurement:
+      type: object
+      properties:
+        attributes:
+          type: object
+          properties:
+            device_id:
+              type: integer
+              format: int64
+            state:
+              type: string
+            temperature_c:
+              type: integer
+            leakage_ma:
+              type: integer
+            total_active_power_w:
+              type: integer
+            positive_active_consumption_kwh:
+              type: number
+              format: double
+            phase_a_voltage_v:
+              type: number
+              format: float
+            phase_b_voltage_v:
+              type: number
+              format: float
+              nullable: true
+            phase_c_voltage_v:
+              type: number
+              format: float
+              nullable: true
+            phase_a_current_a:
+              type: number
+              format: float
+            phase_b_current_a:
+              type: number
+              format: float
+              nullable: true
+            phase_c_current_a:
+              type: number
+              format: float
+              nullable: true
+          required:
+          - device_id
+          - state
+          - temperature_c
+          - leakage_ma
+          - total_active_power_w
+          - positive_active_consumption_kwh
+          - phase_a_voltage_v
+          - phase_a_current_a
+      required:
+      - attributes
+    BreakerSet:
+      type: object
+      properties:
+        id:
+          type: string
+        attributes:
+          type: object
+          properties:
+            name:
+              type: string
+            virtual_meter:
+              type: boolean
+          required:
+          - name
+          - virtual_meter
+        relationships:
+          type: object
+          properties:
+            breakers:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                    required:
+                    - id
+              required:
+              - data
+          required:
+          - breakers
+      required:
+      - id
+      - attributes
+      - relationships
+    BreakerSetList:
+      type: object
+      required:
+      - data
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/BreakerSet'
+        links:
+          $ref: '#/components/schemas/ListLinks'
+    Consumption15m:
+      type: object
+      properties:
+        breaker_id:
+          type: integer
+          format: int64
+        measured_15m:
+          type: string
+          format: date-time
+        consumption_kwh:
+          type: number
+          format: double
+        avg_total_active_power_w:
+          type: number
+        max_leakage_ma:
+          type: integer
+        flip_on_count:
+          type: integer
+        flip_off_count:
+          type: integer
+      required:
+      - breaker_id
+      - measured_15m
+      - consumption_kwh
+      - avg_total_active_power_w
+      - max_leakage_ma
+      - flip_on_count
+      - flip_off_count
+    Controller:
+      type: object
+      properties:
+        id:
+          type: string
+        attributes:
+          type: object
+          properties:
+            name:
+              type: string
+            uuid:
+              type: string
+            last_seen_at:
+              type: string
+              format: date-time
+              nullable: true
+          required:
+          - name
+          - uuid
+          - last_seen_at
+      required:
+      - id
+      - attributes
+    ControllerList:
+      type: object
+      required:
+      - data
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Controller'
+        links:
+          $ref: '#/components/schemas/ListLinks'
+    DeviceModel:
+      type: object
+      properties:
+        id:
+          type: string
+        attributes:
+          type: object
+          properties:
+            name:
+              type: string
+            current_rating:
+              type: integer
+          required:
+          - name
+      required:
+      - id
+      - attributes
+    DeviceModelList:
+      type: object
+      required:
+      - data
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/DeviceModel'
+        links:
+          $ref: '#/components/schemas/ListLinks'
+    Event:
+      type: object
+      properties:
+        id:
+          type: string
+        attributes:
+          type: object
+          properties:
+            event_type:
+              type: string
+            created_at:
+              type: string
+              format: date-time
+            panel_id:
+              type: integer
+              format: int64
+              nullable: true
+            reason:
+              type: string
+              nullable: true
+            message:
+              type: string
+            messages:
+              type: array
+              items:
+                type: string
+          required:
+          - event_type
+          - created_at
+          - panel_id
+        relationships:
+          type: object
+          properties:
+            subject:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                    type:
+                      type: string
+                  nullable: true
+                  required:
+                  - id
+                  - type
+              nullable: true
+              required:
+              - data
+          required:
+          - subject
+      required:
+      - id
+      - attributes
+      - relationships
+    EventList:
+      type: object
+      required:
+      - data
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Event'
+        links:
+          $ref: '#/components/schemas/ListLinks'
+    ListLinks:
+      type: object
+      properties:
+        next:
+          type: string
+          nullable: true
+    Meter:
+      type: object
+      properties:
+        id:
+          type: string
+        attributes:
+          type: object
+          properties:
+            name:
+              type: string
+          required:
+          - name
+        relationships:
+          type: object
+          properties:
+            controller:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                  required:
+                  - id
+              required:
+              - data
+            device_model:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                  required:
+                  - id
+              required:
+              - data
+          required:
+          - controller
+          - device_model
+      required:
+      - id
+      - attributes
+      - relationships
+    MeterConsumption15m:
+      type: object
+      properties:
+        meter_id:
+          type: integer
+          format: int64
+        measured_15m:
+          type: string
+          format: date-time
+        consumption_kwh:
+          type: number
+          format: double
+        max_phase_a_current_a:
+          type: number
+      required:
+      - meter_id
+      - measured_15m
+      - consumption_kwh
+      - max_phase_a_current_a
+    MeterList:
+      type: object
+      required:
+      - data
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Meter'
+        links:
+          $ref: '#/components/schemas/ListLinks'
+        included:
+          type: array
+          items:
+            $ref: '#/components/schemas/MeterMeasurement'
+    MeterMeasurement:
+      type: object
+      properties:
+        attributes:
+          type: object
+          properties:
+            device_id:
+              type: integer
+              format: int64
+            sys_active_power_w:
+              type: number
+              format: float
+            sys_power_factor:
+              type: integer
+            frequency_hz:
+              type: number
+              format: float
+            positive_active_consumption_kwh:
+              type: number
+              format: double
+          required:
+          - device_id
+          - sys_active_power_w
+          - sys_power_factor
+          - frequency_hz
+          - positive_active_consumption_kwh
+      required:
+      - attributes
+    Panel:
+      type: object
+      properties:
+        id:
+          type: string
+        attributes:
+          type: object
+          properties:
+            name:
+              type: string
+          required:
+          - name
+        relationships:
+          type: object
+          properties:
+            account:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                  nullable: true
+                  required:
+                  - id
+              required:
+              - data
+            site:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                  nullable: true
+                  required:
+                  - id
+              required:
+              - data
+            controller:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                  nullable: true
+                  required:
+                  - id
+              required:
+              - data
+            current_health_report:
+              type: object
+              properties:
+                meta:
+                  type: object
+                  properties:
+                    status:
+                      type: string
+                    score:
+                      type: integer
+                      format: int32
+                  nullable: true
+                  required:
+                  - status
+                  - score
+              required:
+              - meta
+          required:
+          - account
+          - site
+          - controller
+          - current_health_report
+      required:
+      - id
+      - attributes
+      - relationships
+    PanelList:
+      type: object
+      required:
+      - data
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Panel'
+        links:
+          $ref: '#/components/schemas/ListLinks'
+    Principal:
+      type: object
+    Rcd:
+      type: object
+      properties:
+        id:
+          type: string
+        attributes:
+          type: object
+          properties:
+            name:
+              type: string
+          required:
+          - name
+        relationships:
+          type: object
+          properties:
+            controller:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                  required:
+                  - id
+              required:
+              - data
+            device_model:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                  required:
+                  - id
+              required:
+              - data
+          required:
+          - controller
+          - device_model
+      required:
+      - id
+      - attributes
+      - relationships
+    RcdList:
+      type: object
+      required:
+      - data
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Rcd'
+        links:
+          $ref: '#/components/schemas/ListLinks'
+        included:
+          type: array
+          items:
+            $ref: '#/components/schemas/RcdMeasurement'
+    RcdMeasurement:
+      type: object
+      properties:
+        attributes:
+          type: object
+          properties:
+            device_id:
+              type: integer
+              format: int64
+            state:
+              type: string
+          required:
+          - device_id
+          - state
+      required:
+      - attributes
+    Site:
+      type: object
+      properties:
+        id:
+          type: string
+        attributes:
+          type: object
+          properties:
+            name:
+              type: string
+          required:
+          - name
+      required:
+      - id
+      - attributes
+    SiteList:
+      type: object
+      required:
+      - data
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Site'
+        links:
+          $ref: '#/components/schemas/ListLinks'

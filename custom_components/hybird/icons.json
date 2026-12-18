@@ -1,0 +1,16 @@
+{
+  "entity": {
+    "sensor": {
+      "flip_count": { "default": "mdi:toggle-switch-outline" },
+      "health": { "default": "mdi:heart-pulse" },
+      "health_score": { "default": "mdi:heart-pulse" },
+      "highest_load": { "default": "mdi:gauge-full" },
+      "load": { "default": "mdi:gauge" },
+      "recent_events": { "default": "mdi:history" },
+      "standby_power": { "default": "mdi:power-sleep" }
+    },
+    "event": {
+      "events": { "default": "mdi:bell-outline" }
+    }
+  }
+}

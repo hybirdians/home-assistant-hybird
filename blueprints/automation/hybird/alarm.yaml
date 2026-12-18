@@ -1,0 +1,67 @@
+blueprint:
+  name: "Hybird: alarm"
+  description: >
+    Acts when an alarm you set up in Hybird starts firing, and again when it stops. The
+    actions can use `{{ source }}`, the breaker or panel, and `{{ alarms }}`, the names
+    of the alarms.
+  domain: automation
+  source_url: https://github.com/hybirdians/home-assistant-hybird/blob/main/blueprints/automation/hybird/alarm.yaml
+  homeassistant:
+    min_version: 2026.11.0
+  input:
+    alarms:
+      name: Alarms
+      description: >
+        The Alarm entity of a panel covers everything in it, that of a breaker only the
+        breaker.
+      selector:
+        entity:
+          multiple: true
+          filter:
+            integration: hybird
+            domain: binary_sensor
+            device_class: problem
+    start_actions:
+      name: When an alarm starts
+      default:
+        - action: persistent_notification.create
+          data:
+            title: Hybird alarm
+            message: "{{ source }}: {{ alarms }}"
+      selector:
+        action:
+    end_actions:
+      name: When no alarm is left
+      default: []
+      selector:
+        action:
+
+mode: queued
+
+triggers:
+  - trigger: state
+    id: start
+    entity_id: !input alarms
+    from: "off"
+    to: "on"
+  - trigger: state
+    id: end
+    entity_id: !input alarms
+    from: "on"
+    to: "off"
+
+variables:
+  source: >-
+    {{ device_attr(trigger.entity_id, 'name_by_user')
+       or device_attr(trigger.entity_id, 'name') }}
+  alarms: >-
+    {{ (trigger.to_state.attributes.alarms or trigger.from_state.attributes.alarms)
+       | map(attribute='alarm') | unique | join(', ') }}
+
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: start
+        sequence: !input start_actions
+    default: !input end_actions

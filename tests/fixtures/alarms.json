@@ -1,0 +1,25 @@
+{
+  "data": [
+    {
+      "id": "700",
+      "attributes": {
+        "name": "Workshop overload"
+      },
+      "meta": {
+        "triggered": true
+      }
+    },
+    {
+      "id": "701",
+      "attributes": {
+        "name": "Leakage"
+      },
+      "meta": {
+        "triggered": false
+      }
+    }
+  ],
+  "links": {
+    "next": null
+  }
+}

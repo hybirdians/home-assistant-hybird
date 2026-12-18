@@ -1,0 +1,55 @@
+[tools]
+uv = "latest"
+
+[tasks.setup]
+description = "Install dependencies and the git hooks"
+run = """
+uv sync
+git config core.hooksPath .githooks
+"""
+
+[tasks.lint]
+description = "Run linter and format check"
+run = "uv run ruff check . && uv run ruff format --check ."
+
+[tasks.fmt]
+description = "Auto-format code"
+run = "uv run ruff format . && uv run ruff check --fix ."
+alias = "format"
+
+[tasks.sync-api]
+description = "Update api/openapi.yaml from the customer API's OpenAPI document, then the client"
+usage = 'arg "<source>" help="Path to the document"'
+run = [
+  "uv run python tools/api_contract.py $usage_source",
+  "mise run gen-client",
+]
+
+[tasks.gen-client]
+description = "Regenerate the API client from api/openapi.yaml"
+run = """
+uv run --group gen openapi-python-client generate \
+  --path api/openapi.yaml --config api/client.yml \
+  --meta none --output-path custom_components/hybird/_generated --overwrite
+find custom_components/hybird/_generated \\( -name .ruff_cache -o -name __pycache__ \\) -prune -exec rm -rf {} +
+"""
+
+[tasks.test]
+description = "Run tests"
+run = "uv run pytest tests/"
+
+[tasks.check-public]
+description = "Check that nothing private is about to be published"
+run = "uv run python -m tools.check_public"
+
+[tasks.qa]
+description = "Set the integration up in a real Home Assistant in Docker, against a fake Hybird API"
+usage = '''
+arg "[version]" default="stable" help="Home Assistant image tag, or `oldest` for the oldest supported"
+flag "--keep" help="Leave it running to look at, until you press Enter"
+'''
+run = "uv run python -m qa.run $usage_version ${usage_keep:+--keep}"
+
+[tasks.ci]
+description = "Run lint, the tests and the check for private texts"
+depends = ["lint", "test", "check-public"]

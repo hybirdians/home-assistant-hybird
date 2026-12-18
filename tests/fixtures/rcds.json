@@ -1,0 +1,33 @@
+{
+  "data": [
+    {
+      "id": "401",
+      "attributes": {
+        "name": "Main RCD"
+      },
+      "relationships": {
+        "controller": {
+          "data": {
+            "id": "10"
+          }
+        },
+        "device_model": {
+          "data": {
+            "id": "23"
+          }
+        }
+      }
+    }
+  ],
+  "links": {
+    "next": null
+  },
+  "included": [
+    {
+      "attributes": {
+        "device_id": 401,
+        "state": "on"
+      }
+    }
+  ]
+}

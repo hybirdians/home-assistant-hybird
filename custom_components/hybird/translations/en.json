@@ -1,0 +1,202 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Hybird Energy",
+        "description": "Enter the address you use for Hybird and an API token. To create a token, find yourself under Users in Hybird, open Tokens and choose Create API token.",
+        "data": {
+          "host": "Hybird address",
+          "api_token": "API token"
+        },
+        "data_description": {
+          "host": "Such as your-company.hybird.energy, without https://.",
+          "api_token": "It is shown once, when you create it."
+        }
+      },
+      "panels": {
+        "title": "Select panels",
+        "description": "Choose the panels to add. Each panel gets its own section with its devices.",
+        "data": {
+          "panels": "Panels"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate Hybird Energy",
+        "description": "Update the API token used for {host}.",
+        "data": {
+          "api_token": "API token"
+        }
+      },
+      "reconfigure": {
+        "title": "Replace the API token",
+        "description": "Update the API token used for {host}.",
+        "data": {
+          "api_token": "API token"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect",
+      "invalid_auth": "Invalid authentication",
+      "unknown": "Unexpected error",
+      "no_panels_selected": "Select at least one panel"
+    },
+    "abort": {
+      "already_configured": "This host is already configured"
+    }
+  },
+  "config_subentries": {
+    "panel": {
+      "entry_type": "Panel",
+      "initiate_flow": {
+        "user": "Add panel"
+      },
+      "step": {
+        "user": {
+          "title": "Add panel",
+          "description": "Choose a panel to add.",
+          "data": {
+            "panel_id": "Panel"
+          }
+        }
+      },
+      "abort": {
+        "already_configured": "This panel is already added",
+        "all_panels_configured": "All panels are already added",
+        "entry_not_loaded": "The integration must be loaded to add a panel"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "power": {
+        "name": "Power"
+      },
+      "energy": {
+        "name": "Energy"
+      },
+      "current": {
+        "name": "Current"
+      },
+      "voltage": {
+        "name": "Voltage"
+      },
+      "temperature": {
+        "name": "Temperature"
+      },
+      "leakage": {
+        "name": "Leakage current"
+      },
+      "frequency": {
+        "name": "Frequency"
+      },
+      "power_factor": {
+        "name": "Power factor"
+      },
+      "interval_energy": {
+        "name": "Interval energy"
+      },
+      "interval_avg_power": {
+        "name": "Interval avg power"
+      },
+      "flip_count": {
+        "name": "Flip count"
+      },
+      "max_leakage": {
+        "name": "Max leakage"
+      },
+      "max_current": {
+        "name": "Max current"
+      },
+      "total_power": {
+        "name": "Total breaker power"
+      },
+      "total_energy": {
+        "name": "Total breaker energy"
+      },
+      "health": {
+        "name": "Health",
+        "state": {
+          "healthy": "Healthy",
+          "fair": "Fair",
+          "poor": "Poor",
+          "critical": "Critical",
+          "offline": "Offline"
+        }
+      },
+      "health_score": {
+        "name": "Health score"
+      },
+      "recent_events": {
+        "name": "Recent events"
+      },
+      "load": {
+        "name": "Load"
+      },
+      "standby_power": {
+        "name": "Standby power"
+      },
+      "highest_load": {
+        "name": "Highest breaker load",
+        "state_attributes": {
+          "breaker": {
+            "name": "Breaker"
+          }
+        }
+      }
+    },
+    "binary_sensor": {
+      "state": {
+        "name": "State"
+      },
+      "alarm": {
+        "name": "Alarm",
+        "state_attributes": {
+          "alarms": {
+            "name": "Alarms"
+          }
+        }
+      }
+    },
+    "event": {
+      "events": {
+        "name": "Events",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "breaker_flipped_on": "Turned on",
+              "breaker_flipped_off": "Turned off",
+              "threshold_violation": "Threshold exceeded",
+              "threshold_compliance": "Back within thresholds",
+              "controller_online": "Controller online",
+              "controller_offline": "Controller offline",
+              "alarm_triggered": "Alarm triggered",
+              "alarm_cleared": "Alarm cleared"
+            }
+          },
+          "reason": {
+            "name": "Reason",
+            "state": {
+              "manual_opening_or_short_circuit": "Opened manually or by a short circuit",
+              "overvoltage_or_undervoltage": "Tripped on over- or under-voltage",
+              "overcurrent": "Tripped on overcurrent",
+              "leakage_current": "Tripped on leakage current",
+              "remote_command_opening": "Turned off remotely",
+              "remote_command_closing": "Turned on remotely",
+              "manual_closing": "Turned on manually",
+              "automatic_recloser": "Reclosed automatically",
+              "unspecified": "Reason not specified",
+              "missing": "No reason reported"
+            }
+          },
+          "message": {
+            "name": "Message"
+          },
+          "created_at": {
+            "name": "Created at"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Home Assistant changes on its own, so see every night if that breaks anything.
+    - cron: "17 3 * * *"
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: ${{ matrix.task }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [lint, test]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+      - run: mise run ${{ matrix.task }}
+
+  api-client:
+    name: API client matches the contract
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+      - run: mise run gen-client
+      - run: git add --all && git diff --cached --exit-code --stat
+
+  public:
+    name: Nothing private
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: jdx/mise-action@v5
+      # Only the commits that are new, so one that slipped through does not fail forever.
+      - run: |
+          set -- --text "$TITLE" --text "$BRANCH"
+          if [ -n "$(echo "$BASE" | tr -d 0)" ]; then set -- "$@" --commits "$BASE..HEAD"; fi
+          uv run python -m tools.check_public "$@"
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          TITLE: ${{ github.event.pull_request.title }}
+          BRANCH: ${{ github.head_ref }}
+          PRIVATE_TERMS: ${{ secrets.PRIVATE_TERMS }}
+
+  hassfest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: home-assistant/actions/hassfest@master
+
+  marketplace:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: hacs/action@22.5.0
+        with:
+          category: integration
+
+  home-assistant:
+    name: Home Assistant
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+      - run: mise run qa
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: home-assistant
+          path: qa/output/

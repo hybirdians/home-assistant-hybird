@@ -1,0 +1,20 @@
+{
+  "domain": "hybird",
+  "name": "Hybird Energy",
+  "after_dependencies": [
+    "energy",
+    "lovelace"
+  ],
+  "categories": [
+    "energy.meters_monitoring"
+  ],
+  "codeowners": [
+    "@hybirdians"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/hybirdians/home-assistant-hybird",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/hybirdians/home-assistant-hybird/issues",
+  "version": "0.1.0"
+}
